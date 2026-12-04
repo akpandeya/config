@@ -53,6 +53,12 @@ Every line in a memory file must be something the user said themselves:
 - Machine- and session-specific context belongs in the local `device.md`, not
   in identity, preference or topic files.
 
+## Exception: model scorecard
+
+`model-scorecard/` in the memory repository records coder runs, which are
+measurements rather than statements by the user. The [stated] test and the
+layout below do not apply to that folder; its README defines what to record.
+
 ## Layout (one topic per file)
 
 ```

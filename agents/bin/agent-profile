@@ -138,7 +138,7 @@ ensure_real_dir "$profile_root" "profile root"
 ensure_real_dir "$data_root" "profile data root"
 
 if [ "$requested" = personal ]; then
-    memory_source=${AGENT_PERSONAL_MEMORY_DIR:-$personal_root/pi-memory}
+    memory_source=${AGENT_PERSONAL_MEMORY_DIR:-$personal_root/agent-memory}
     expected_root=$personal_root
 else
     memory_source=${AGENT_WORK_MEMORY_DIR:-$work_root/agent-memory}

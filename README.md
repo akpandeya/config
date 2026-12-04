@@ -217,7 +217,7 @@ untouched, and preserves conflicting destinations as backups.
 
 Memory content never lives in this public checkout:
 
-- Personal memory uses `~/code/personal/pi-memory` by default and is exposed as
+- Personal memory uses `~/code/personal/agent-memory` by default and is exposed as
   `~/.agent/profiles/personal/memory`.
 - Work memory uses an employer-owned repository at `~/code/work/agent-memory`
   by default and is exposed as `~/.agent/profiles/work/memory`. Set

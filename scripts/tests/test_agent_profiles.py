@@ -32,7 +32,7 @@ class AgentProfileTest(unittest.TestCase):
         self.work_repo.mkdir(parents=True)
         self.git_init(self.personal_repo)
         self.git_init(self.work_repo)
-        self.personal_memory = self.personal_root / "pi-memory"
+        self.personal_memory = self.personal_root / "agent-memory"
         self.work_memory = self.work_root / "agent-memory"
         self.personal_memory.mkdir()
         self.work_memory.mkdir()

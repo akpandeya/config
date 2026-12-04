@@ -66,6 +66,12 @@
 - `@coder`-style mention syntax is OpenCode-specific; in other harnesses use the configured coder agent or an equivalent coding subagent instead of assuming the syntax exists.
 - Subagent/model naming is per-harness and easy to conflate: in pi's `subagent` tool, `agent` takes an agent definition name (`planner`, `reviewer`, `worker`, …), never a model id — pass the chosen model as the per-dispatch `model: "provider/id"` override instead. Check the tool's actual parameter semantics before dispatching with an unfamiliar harness.
 
+## Model performance and cost
+- Personal projects on the personal machine only, never work sessions or work
+  repositories: before choosing a coder model, read
+  `~/code/personal/agent-memory/model-scorecard/README.md`, and after each
+  delegated coder run add a row as it describes. If the folder is absent, skip this.
+
 ## Coding & testing rules
 - Names encode meaning, scope, and mutation; rename when behavior drifts from the name.
 - When a function returns multiple values with distinct responsibilities, use a named result model instead of a positional tuple — this targets obscure cases, not a blanket ban on tuples.
