@@ -8,6 +8,7 @@ return {
       local parsers = {
         "python", "kotlin", "lua", "vim", "vimdoc",
         "bash", "json", "yaml", "markdown", "markdown_inline",
+        "csv",
       }
 
       require("nvim-treesitter").install(parsers)
