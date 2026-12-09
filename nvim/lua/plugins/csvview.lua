@@ -5,9 +5,8 @@ return {
     ft = { "csv", "tsv", "tabular" },
     cmd = { "CsvViewEnable", "CsvViewDisable", "CsvViewToggle" },
     opts = {
-      -- Auto-detects delimiter (comma, tab, semicolon, pipe); override per file if wrong
+      -- Auto-detects delimiter (comma, tab, semicolon, pipe) — handled by defaults
       parser = {
-        delimiter = { default = ",", lazy = false },
         comments = { "#", "//" },
       },
       view = {
@@ -18,11 +17,11 @@ return {
         sticky_header = { enabled = true, separator = "|" },
       },
       keymaps = {
-        -- Jump between fields
-        cursor_field_inner_start = { "gh", mode = { "n", "o", "x" } },
-        cursor_field_inner_end = { "gl", mode = { "n", "o", "x" } },
-        cursor_field_next = { "gn", mode = { "n", "o", "x" } },
-        cursor_field_prev = { "gp", mode = { "n", "o", "x" } },
+        -- Jump between fields (action names must match the plugin's presets)
+        jump_next_field_start = { "gn", mode = { "n", "o", "x" } },
+        jump_prev_field_start = { "gp", mode = { "n", "o", "x" } },
+        jump_next_field_end = { "gl", mode = { "n", "o", "x" } },
+        jump_prev_field_end = { "gh", mode = { "n", "o", "x" } },
         -- Text objects: if/af for inner/outer field (needs treesitter)
         textobject_field_inner = { "if", mode = { "n", "o", "x" } },
         textobject_field_outer = { "af", mode = { "n", "o", "x" } },
