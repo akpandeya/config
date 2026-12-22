@@ -421,6 +421,33 @@ for launcher in agent-profile pi-personal pi-work opencode-personal opencode-wor
     link_config "$REPO_DIR/agents/bin/$launcher" "$HOME/.local/bin/$launcher"
 done
 
+# Profile config mirroring for opencode. agent-profile points
+# OPENCODE_CONFIG_DIR at the profile dir, which otherwise holds only the
+# scoped AGENTS.md — without these links a profiled session loses the shared
+# theme, model, plugins, MCP servers, skills, agents and commands, and its
+# fresh data dir has no provider/MCP credentials. Everything except AGENTS.md
+# is shared by symlink; sessions and the database stay per-profile.
+link_config "$HOME/.config/opencode/opencode.json" \
+    "$HOME/.agent/profiles/personal/opencode/opencode.json"
+for item in package.json package-lock.json node_modules plugins skills agent command cli.json service.json; do
+    if [ -e "$HOME/.config/opencode/$item" ]; then
+        link_config "$HOME/.config/opencode/$item" \
+            "$HOME/.agent/profiles/personal/opencode/$item"
+        link_config "$HOME/.config/opencode/$item" \
+            "$HOME/.agent/profiles/work/opencode/$item"
+    fi
+done
+# Credentials only: auth.json and mcp-auth.json are shared so a re-login in
+# any profile propagates to all. Never link the db, sessions or logs.
+for item in auth.json mcp-auth.json; do
+    if [ -f "$HOME/.local/share/opencode/$item" ]; then
+        link_config "$HOME/.local/share/opencode/$item" \
+            "$HOME/.local/share/agent-profiles/personal/opencode/$item"
+        link_config "$HOME/.local/share/opencode/$item" \
+            "$HOME/.local/share/agent-profiles/work/opencode/$item"
+    fi
+done
+
 # The self-hosted ddg-search MCP server (pi/README.md): install its pinned
 # dependencies and register it user-level. npm i is idempotent; the mcp.json
 # merge never removes servers the user added themselves.

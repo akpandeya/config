@@ -111,7 +111,11 @@ def install(home, root=ROOT, work_context=None, dry_run=False):
     elif not work_context.is_file():
         raise ValueError(f"Private context does not exist: {work_context}")
 
-    shared_sources = [root / "opencode/AGENTS.md", root / "agents/communication.md"]
+    shared_sources = [
+        root / "opencode/AGENTS.md",
+        root / "agents/communication.md",
+        root / "agents/working-style.md",
+    ]
     shared = "\n\n".join(path.read_text().strip() for path in shared_sources) + "\n"
     combined = shared
     if work_context is not None:
