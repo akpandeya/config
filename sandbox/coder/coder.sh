@@ -24,6 +24,13 @@ old="$HOME/.cache/lamplighter-coder/$name"
 [ -d "$T" ] || [ ! -d "$old/work" ] || T=$old
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
 
+# sweep leftovers of earlier runs: short temp dirs older than 24 h, sandboxes untouched for 7 days
+# (the 1 h model alarm means a live run is never that old; the current sandbox is spared)
+mkdir -p "$HOME/.cache/sandbox-coder"
+find "$(getconf DARWIN_USER_TEMP_DIR)" -maxdepth 1 -type d -name 'hg.*' -mtime +0 -exec rm -rf {} + 2>/dev/null || true
+find "$HOME/.cache/sandbox-coder" -mindepth 1 -maxdepth 1 -type d -mtime +7 ! -path "$T" -exec rm -rf {} + 2>/dev/null || true
+[ ! -d "$T" ] || touch "$T"
+
 if [ ! -d "$T/work" ]; then
   mkdir -p "$T/work" "$T/tmp" "$T/uvcache"
   git -C "$repo" archive "$ref" | tar -x -C "$T/work"
@@ -36,6 +43,8 @@ if [ ! -d "$(cat "$T/short-tmp" 2>/dev/null || echo /nonexistent)" ]; then
   d=$(mktemp -d "$(getconf DARWIN_USER_TEMP_DIR)hg.XXXX"); (cd "$d" && pwd -P) > "$T/short-tmp"
 fi
 D=$(cat "$T/short-tmp")
+# the short temp dir belongs to this run only: remove it on any exit (a follow-up round makes a new one)
+trap 'rm -rf "$D"; rm -f "$T/short-tmp"' EXIT
 
 # no internet; loopback stays for Gradle's own workers, except the adb server
 other_ports=$( { lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null | awk 'NR>1 {n=split($9,a,":"); print a[n]}'; echo 5037; } | sort -un)
@@ -91,9 +100,11 @@ EOF
 cat > "$T/inbox.sh" <<EOF
 #!/bin/sh
 # run a command inside the sandbox with an emptied environment
+# the run's temp dir is removed when the run ends; make it again for a later check (swept after 24 h)
+mkdir -p "$D" || exit 1
 cd "$T/work" || exit 1
 exec env -i HOME="$HOME" PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" \\
-  TMPDIR="$D" UV_CACHE_DIR="$T/uvcache" UV_OFFLINE=1 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 LANG=en_US.UTF-8 TERM=dumb $gradle_env \\
+  TMPDIR="$D" PYTEST_ADDOPTS="--basetemp=$D/pt" UV_CACHE_DIR="$T/uvcache" UV_OFFLINE=1 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 LANG=en_US.UTF-8 TERM=dumb $gradle_env \\
   sandbox-exec -f "$T/shell.sb" "\$@"
 EOF
 chmod +x "$T/inbox.sh"
