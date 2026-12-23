@@ -66,6 +66,18 @@
 - `@coder`-style mention syntax is OpenCode-specific; in other harnesses use the configured coder agent or an equivalent coding subagent instead of assuming the syntax exists.
 - Subagent/model naming is per-harness and easy to conflate: in pi's `subagent` tool, `agent` takes an agent definition name (`planner`, `reviewer`, `worker`, …), never a model id — pass the chosen model as the per-dispatch `model: "provider/id"` override instead. Check the tool's actual parameter semantics before dispatching with an unfamiliar harness.
 
+## Orchestrator progress panel (OpenCode)
+- The OpenCode TUI shows live subagent progress in an automatic side panel (the
+  `orch-progress` plugin): per-subagent agent, status, elapsed time and latest
+  activity, plus session context usage and MCP connection status.
+- Delegate in the background and let the panel carry routine progress. Do not
+  narrate per-step subagent status in chat; report at milestones instead.
+- When a subagent raises a permission request or question, the panel pins it at
+  the top and stays open until it is resolved. Ask decisions through the normal
+  question flow — the panel surfaces them; do not duplicate the ask in chat.
+- Manual toggle: `/progress` or `ctrl+alt+p`. Other harnesses have no panel —
+  there, fall back to one-line progress notes.
+
 ## Model performance and cost
 - Personal projects on the personal machine only, never work sessions or work
   repositories: before choosing a coder model, read

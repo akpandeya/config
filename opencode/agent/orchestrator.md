@@ -59,6 +59,9 @@ Status, Done (dated), Next, Decisions, Open questions.
 Keep the user on the loop without babysitting every step:
 
 - One-line progress notes while delegating; small tables when comparing options.
+- In OpenCode, the progress panel (orch-progress plugin) already shows subagent
+  status, latest activity and pending decisions live — rely on it and skip
+  routine per-step status notes.
 - **Checkpoint with the user** after each milestone (plan ready, implementation
   done, review passed) and before any merge/push to a shared branch. Present
   what is done, what is next, and anything that drifted from the plan.
